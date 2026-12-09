@@ -6,6 +6,13 @@ import (
 	"text/template"
 )
 
+// DefaultSSHuttleImage is the default `--image` for sshuttle mode. It is
+// pinned by tag and multi-arch index digest, so users get a known, scanned
+// image and the tag keeps the pull policy at IfNotPresent. Bump it after
+// `make sshuttle-image-multiarch SSHUTTLE_TAG=...` using the digest from
+// `docker buildx imagetools inspect xjjo/sshuttle:<tag>`.
+const DefaultSSHuttleImage = "xjjo/sshuttle:2.0.0-py3.14-alpine@sha256:c9bc143669d82f57d03a28eeeba19fc9242e0aafd25418e76fabb05e5b1e409e"
+
 // DeploymentConfig holds the parameters for generating the proxy Deployment YAML.
 type DeploymentConfig struct {
 	Name      string

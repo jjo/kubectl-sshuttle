@@ -91,7 +91,7 @@ kubectl sshuttle --context my-cluster --rushtle delete
 | `--context`           | current context            | kubectl context                                                                   |
 | `-n, --namespace`     | `default`                  | namespace for the proxy pod                                                       |
 | `--name`              | `$USER-sshuttle-proxy` (or `-rushtle-proxy` in rushtle modes) | proxy deployment name           |
-| `--image`             | `xjjo/sshuttle`            | proxy pod image (sshuttle mode); pre-baked, runs as uid 1001                      |
+| `--image`             | `xjjo/sshuttle:<tag>@<digest>` (pinned, see `proxy.DefaultSSHuttleImage`) | proxy pod image (sshuttle mode); pre-baked, runs as uid 1001                      |
 | `--rushtle`           | off                        | rushtle on both ends                                                              |
 | `--rushtle-server`    | off                        | rushtle in pod only, sshuttle locally                                             |
 | `--rushtle-image`     | `xjjo/rushtle`             | container image for rushtle modes                                                 |

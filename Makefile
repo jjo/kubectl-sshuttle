@@ -23,7 +23,7 @@ SSHUTTLE_IMAGE  ?= xjjo/sshuttle
 SSHUTTLE_TAG    ?= latest
 SSHUTTLE_REF    := $(SSHUTTLE_IMAGE):$(SSHUTTLE_TAG)
 
-.PHONY: build test install clean rushtle rushtle-image rushtle-image-multiarch rushtle-push rushtle-test rushtle-kind-load rushtle-prebuilt release-snapshot krew-install-local krew-uninstall-local sshuttle-image sshuttle-push images-push
+.PHONY: build test install clean rushtle rushtle-image rushtle-image-multiarch rushtle-push rushtle-test rushtle-kind-load rushtle-prebuilt release-snapshot krew-install-local krew-uninstall-local sshuttle-image sshuttle-push sshuttle-image-multiarch images-push
 
 build:
 	go build -ldflags "$(GO_LDFLAGS)" -o $(BINARY) .
@@ -76,6 +76,24 @@ rushtle-image-multiarch:
 	    -t $(RUSHTLE_REF) \
 	    --push \
 	    $(RUSHTLE_DIR)
+
+# Same for the sshuttle (Python) image. After pushing, pin the default
+# `--image` in cmd/root.go to the index digest printed by:
+#   docker buildx imagetools inspect $(SSHUTTLE_REF)
+# Requires a versioned SSHUTTLE_TAG; pushes that tag plus :latest from the
+# same build so both point at the same index digest.
+# e.g. make sshuttle-image-multiarch SSHUTTLE_TAG=2.0.0-py3.14-alpine
+sshuttle-image-multiarch:
+	@if [ "$(SSHUTTLE_TAG)" = "latest" ]; then \
+	    echo "set SSHUTTLE_TAG to a versioned tag (it is pinned in proxy.DefaultSSHuttleImage)" >&2; \
+	    exit 1; \
+	fi
+	docker buildx build \
+	    --platform linux/amd64,linux/arm64 \
+	    -t $(SSHUTTLE_REF) \
+	    -t $(SSHUTTLE_IMAGE):latest \
+	    --push \
+	    $(SSHUTTLE_DIR)
 
 # Load image into a local kind cluster for testing.
 rushtle-kind-load: rushtle-image

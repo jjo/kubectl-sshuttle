@@ -11,6 +11,13 @@
   125 (6 CRITICAL) on the published `latest` to 0. The debian-slim
   variants (3.12/3.13/3.14) all kept 47 unfixed HIGH findings from the
   shared Debian 13 base, so bumping Python alone was not enough.
+- **Default `--image` is now pinned** to
+  `xjjo/sshuttle:2.0.0-py3.14-alpine@sha256:c9bc1436…` (new
+  `proxy.DefaultSSHuttleImage`). The published image is now multi-arch
+  (linux/amd64 + linux/arm64); the previous `latest` was amd64-only.
+  Because the ref has a tag, its pull policy is `IfNotPresent`.
+- **`make sshuttle-image-multiarch`**: buildx amd64+arm64 build and push
+  for the sshuttle image, mirroring `rushtle-image-multiarch`.
 
 ## v0.2.6 — 2026-05-07
 
