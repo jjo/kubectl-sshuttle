@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- **`proxy/Dockerfile`** (`xjjo/sshuttle` image): moved from
+  `python:3.12-slim` to `python:3.14-alpine`, pinned by digest, with
+  `apk upgrade` at build time, `sshuttle==2.0.0` pinned and `pip`
+  removed from the final image. Trivy (scan of 2026-12-09) HIGH/CRITICAL findings drop from
+  125 (6 CRITICAL) on the published `latest` to 0. The debian-slim
+  variants (3.12/3.13/3.14) all kept 47 unfixed HIGH findings from the
+  shared Debian 13 base, so bumping Python alone was not enough.
+
 ## v0.2.6 — 2026-05-07
 
 Fixes a hard failure mode in `--rushtle` mode against burst-kill
