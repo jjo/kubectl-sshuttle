@@ -6,6 +6,7 @@ import (
 	"os/exec"
 	"strings"
 
+	"github.com/jjo/kubectl-sshuttle/proxy"
 	"github.com/spf13/cobra"
 )
 
@@ -75,7 +76,7 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&cfg.Context, "context", "", "kubectl context (default: current context)")
 	rootCmd.PersistentFlags().StringVarP(&cfg.Namespace, "namespace", "n", "default", "namespace for the proxy pod")
 	rootCmd.PersistentFlags().StringVar(&cfg.Name, "name", defaultDeployName(), "proxy deployment name")
-	rootCmd.PersistentFlags().StringVar(&cfg.Image, "image", "xjjo/sshuttle", "proxy pod image (sshuttle mode; pre-baked sshuttle, runs non-root)")
+	rootCmd.PersistentFlags().StringVar(&cfg.Image, "image", proxy.DefaultSSHuttleImage, "proxy pod image (sshuttle mode; pre-baked sshuttle, runs non-root)")
 	rootCmd.PersistentFlags().StringVar(&cfg.Timeout, "timeout", "120s", "readiness timeout for create")
 	rootCmd.PersistentFlags().BoolVar(&cfg.Rushtle, "rushtle", false, "rushtle on both ends (rust client local, rust server in pod, no sshuttle/python)")
 	rootCmd.PersistentFlags().BoolVar(&cfg.RushtleServer, "rushtle-server", false, "sshuttle locally, rushtle server in pod (rushtle binary acts as `python -c` shim — fixes the kubectl-exec >1KB stdin truncation workaround)")

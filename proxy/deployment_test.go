@@ -105,6 +105,19 @@ func TestImagePullPolicy(t *testing.T) {
 	}
 }
 
+func TestDefaultSSHuttleImagePinned(t *testing.T) {
+	img := DefaultSSHuttleImage
+	if !strings.Contains(img, "@sha256:") {
+		t.Errorf("DefaultSSHuttleImage %q is not digest-pinned", img)
+	}
+	if !isPrebakedImage(img) {
+		t.Errorf("DefaultSSHuttleImage %q must use the prebaked template", img)
+	}
+	if got := imagePullPolicy(img); got != "IfNotPresent" {
+		t.Errorf("imagePullPolicy(DefaultSSHuttleImage) = %q, want IfNotPresent", got)
+	}
+}
+
 func TestIsPrebakedImage(t *testing.T) {
 	cases := []struct {
 		image string
