@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.2.7 — 2026-12-09
+
+Ships a CVE-clean, multi-arch `xjjo/sshuttle` proxy image and pins the
+default `--image` to its digest, so the in-pod side no longer floats on
+`:latest`.
 
 ### Security
 
